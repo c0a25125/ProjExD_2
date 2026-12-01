@@ -1,5 +1,6 @@
 import os
 import sys
+import time
 import random
 import pygame as pg
 
@@ -46,6 +47,7 @@ def main():
             if event.type == pg.QUIT: 
                 return
         if kk_rct.colliderect(bb_rct):
+             gameover(screen)
              print("ゲームオーバー")
              return  # ゲームオーバー
         screen.blit(bg_img, [0, 0]) 
@@ -81,6 +83,24 @@ def main():
         tmr += 1
         clock.tick(50)
 
+
+def gameover(screen: pg.Surface) -> None:
+     background_img= pg.Surface((WIDTH,HEIGHT))
+     pg.draw.rect(background_img,(0,0,0),(0,0,WIDTH,HEIGHT))
+     background_img.set_alpha(173)
+     gameover_font=pg.font.Font(None,80)
+     gameover_txt=gameover_font.render("GAME OVER",True,(255,255,255))
+     gameover_rct=gameover_txt.get_rect()
+     gameover_rct.center=(WIDTH/2,HEIGHT/2)
+     background_img.blit(gameover_txt,gameover_rct)
+     koukaton_img=pg.image.load("fig/3.png")
+     koukaton_rct=koukaton_img.get_rect()
+     koukaton_rct.center=(WIDTH/2-250,HEIGHT/2)
+     background_img.blit(koukaton_img,koukaton_rct)
+     screen.blit(background_img,[0,0])
+     pg.display.update()
+     time.sleep(5)
+     
 
 if __name__ == "__main__":
     pg.init()
