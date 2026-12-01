@@ -51,7 +51,7 @@ def main():
     pg.draw.circle(bb_img,(255,0,0),(10,10),10)  # 赤い円の描画
     bb_img.set_colorkey((0,0,0,))  # 黒部分の透過
     bb_imgs, bb_accs = init_bb_imgs()
-    bb_rct=bb_img.get_rect()
+    bb_rct = bb_img.get_rect()
     bb_rct.centerx = random.randint(0,WIDTH)
     bb_rct.centery = random.randint(0,HEIGHT)
     vx, vy = +5, +5
