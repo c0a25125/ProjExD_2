@@ -27,6 +27,10 @@ def check_bound(rct: pg.Rect) -> tuple[bool,bool]:
 
 
 def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
+    """
+    だんだん爆弾を大きくしていく機能を追加
+    だんだん加速もしていく
+    """
     bb_imgs=[]
     for r in range(1, 11):
         bb_img = pg.Surface((20*r, 20*r))
@@ -102,6 +106,12 @@ def main():
 
 
 def gameover(screen: pg.Surface) -> None:
+     """
+     黒い背景（若干透明）を表示
+     画面中央にGAMEOVERを表示
+     GAMEOVERの隣にこうかとんを表示
+     5秒間表示
+     """
      background_img= pg.Surface((WIDTH,HEIGHT))
      pg.draw.rect(background_img,(0,0,0),(0,0,WIDTH,HEIGHT))
      background_img.set_alpha(173)
